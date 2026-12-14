@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Julio — Blog pessoal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="topo">
+    <a href="#" class="logo">Julio</a>
+    <nav>
+      <a href="#posts">Posts</a>
+      <a href="#novo">Novo post</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Julio</h1>
+    <p>Um blog sobre as coisas que eu gosto</p>
+  </section>
+
+  <main>
+    <section class="secao" id="posts">
+      <h2>Posts</h2>
+      <div class="grid" id="lista-posts"></div>
+    </section>
+
+    <section class="secao" id="novo">
+      <h2 id="titulo-form">Novo post</h2>
+      <form class="form" onsubmit="salvarPost(event)">
+        <input id="post-id" type="hidden" />
+        <input id="novo-titulo" placeholder="Título" required />
+        <input id="novo-resumo" placeholder="Resumo (uma linha)" required />
+        <textarea id="novo-conteudo" placeholder="Conteúdo do post" required></textarea>
+
+        <label class="rotulo">Imagem do post (opcional)</label>
+        <input type="file" id="novo-imagem" accept="image/*" onchange="preverImagem(event)" />
+        <img id="previa-imagem" class="previa" style="display:none" alt="Prévia da imagem" />
+
+        <div class="acoes">
+          <button type="submit" id="btn-salvar">Publicar</button>
+          <button type="button" class="secundario" onclick="limparFormPost()">Limpar</button>
+        </div>
+        <p class="vazio" id="msg-post"></p>
+      </form>
+    </section>
+
+    <section class="secao" id="detalhe-post" hidden>
+      <button class="secundario" onclick="voltar()">← Voltar</button>
+      <h2 id="titulo-post"></h2>
+      <small id="data-post"></small>
+      <img id="foto-post" class="foto-post" hidden alt="" />
+      <p id="conteudo-post"></p>
+
+      <h2>Comentários</h2>
+      <div class="comentarios" id="comentarios"></div>
+
+      <form class="form" onsubmit="enviarComentario(event)">
+        <input id="autor" placeholder="Seu nome" required />
+        <textarea id="texto" placeholder="Seu comentário" required></textarea>
+        <button type="submit">Comentar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Julio — feito com ASP.NET Core</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
